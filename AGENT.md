@@ -6,7 +6,7 @@
 
 - 对外名称：**Listract（列析）**
 - 定位：跨语言、可复现的网页列表结构抽取引擎
-- 当前版本：v4.3
+- 公开发行版本：v0.1.0（底层抽取模型仍为 v4.3）
 - 核心承诺：Python 与 Go 两套独立实现，共用同一份 JSON 模型，结果可逐页对拍
 
 ## 2. 不可违反的约束
@@ -241,7 +241,7 @@ go run ./cmd/batch /path/to/candidates_all.jsonl
 - [ ] 发布包包含根 `model/`、`python/`（含内置模型）、`go/`（含内置模型）、`docs/`、`tools/`、`LICENSE`
 - [ ] 发布包解压后能独立跑 Python 测试和 Go 测试
 - [ ] 不把旧版临时文件、缓存、虚拟环境打进包
-- [ ] `docs/index.html`、`docs/assets/*` 与 README 中的主页链接可用
+- [ ] `docs/index.html`、`docs/zh/index.html`、`docs/assets/*` 与 README 中的双语主页链接可用
 - [ ] GitHub Pages 从 `main` / `docs` 或 Actions 正常发布
 - [ ] 仓库描述、topics、homepage、social preview 已设置
 
@@ -266,13 +266,14 @@ go run ./cmd/batch /path/to/candidates_all.jsonl
 ## 13. GitHub 发布与主页
 
 - 公开仓库：`https://github.com/isesword/Listract`
-- 项目主页：`https://isesword.github.io/Listract/`
+- 项目主页：`https://isesword.github.io/Listract/`（英文）
+- 中文主页：`https://isesword.github.io/Listract/zh/`
 - 仓库描述：`Cross-language structural list extraction for Python and Go. One JSON model, two native runtimes, model bundled, parity auditable.`
 - Topics：`list-extraction`、`web-scraping`、`html`、`structured-data`、`python`、`golang`、`machine-learning`、`json-model`、`dom`、`github-pages`
-- 主页源文件是 `docs/index.html`，样式在 `docs/assets/site.css`；静态资源全部走相对路径，不要改成 `/assets/...` 这类根路径。
+- 主页源文件是 `docs/index.html`（英文）和 `docs/zh/index.html`（中文），样式在 `docs/assets/site.css`；静态资源全部走相对路径，不要改成 `/assets/...` 这类根路径。中文页的 `../assets/...` 是相对 `docs/zh/` 的正确路径。
 - `docs/assets/social-preview.png` 是 1280×640 的 GitHub 社交预览图；`docs/assets/landing.png` 是主页首屏截图。两张图都由 `docs/assets/social.html` 或 `docs/index.html` 用 Chrome headless 渲染，截图源文件不要当生产页面发布。
 - Pages 部署走 `.github/workflows/pages.yml`，仓库的 Pages Source 必须设为 **GitHub Actions**；如果改成 `main /docs` 分支部署，就删掉或停用该 workflow，避免两套发布路径。
 - CI 走 `.github/workflows/ci.yml`：Python 3.9 / 3.12、Go test/vet/build、wheel 内模型断言。CI 不通过不要发版。
 - 主页中的 GitHub 链接由 `*.github.io` 推断 owner，本地预览回退 `isesword`；仓库名固定 `Listract`。改仓库名时同步改 `data-repo-link`、`data-repo-file` 和 README 链接。
 - 不在 README 或主页写虚假的 star / fork / 用户数；所有指标必须来自可复跑的对拍或构建。
-- 发布顺序：本地测试 → tag → push `main` → 等 CI → 确认 Pages → 设置仓库 homepage / social preview -> 用浏览器复核主页与移动端。
+- 发布顺序：本地测试 → 构建 wheel/源码包 → 创建 `v0.1.0` tag → push `main`/tag → 等 CI → 确认双语 Pages → 创建 Release 并上传资产 → 设置仓库 homepage / social preview → 用浏览器复核中英文主页与移动端。

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+title: "Listract: Structural list extraction for Python and Go"
+abstract: "Cross-language, reproducible structural list extraction for raw HTML. One JSON model, two native runtimes, bundled model, and an auditable 1,820-page parity baseline."
+authors:
+  - name: "isesword"
+repository-code: "https://github.com/isesword/Listract"
+url: "https://isesword.github.io/Listract/"
+license: MIT
+version: "0.1.0"
+date-released: 2026-11-28
+keywords:
+  - list extraction
+  - web scraping
+  - HTML
+  - structured data
+  - Python
+  - Go
+  - machine learning

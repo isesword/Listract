@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Listract（列析）— 面向 Python 与 Go 的结构化列表抽取引擎。一个 JSON 模型，两套原生运行时，模型随包分发。">
+  <meta name="theme-color" content="#07080c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Listract · 结构化列表抽取">
+  <meta property="og:description" content="一个 JSON 模型，两套原生运行时。对任意 HTML 做列表判定、主容器选择和生产线分流，支持 Python 与 Go。">
+  <meta property="og:url" content="https://isesword.github.io/Listract/zh/">
+  <meta property="og:image" content="https://isesword.github.io/Listract/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Listract · 结构化列表抽取">
+  <meta name="twitter:description" content="一个 JSON 模型，两套原生运行时。确定性的列表判定、容器选择和生产线分流。">
+  <meta name="twitter:image" content="https://isesword.github.io/Listract/assets/social-preview.png">
+  <link rel="canonical" href="https://isesword.github.io/Listract/zh/">
+  <link rel="alternate" hreflang="en" href="https://isesword.github.io/Listract/">
+  <link rel="alternate" hreflang="zh-CN" href="https://isesword.github.io/Listract/zh/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <title>Listract · 结构化列表抽取</title>
+  <link rel="icon" href="../assets/listract-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body id="top">
+  <header class="topbar">
+    <div class="shell nav">
+      <a class="brand" href="#top" aria-label="Listract 中文主页">
+        <img src="../assets/listract-mark.svg" alt="">
+        <span class="brand-name">Listract</span>
+        <span class="brand-sub">列析</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#why">为什么</a><a href="#architecture">架构</a><a href="#parity">对拍</a><a href="#quickstart">快速开始</a>
+      </nav>
+      <div class="nav-right">
+        <span class="pill"><span class="dot"></span>公开仓库</span>
+        <a class="lang-link" href="../" hreflang="en">EN</a>
+        <a class="ghost-link" href="https://github.com/isesword/Listract" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="shell hero">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="bar"></span>开源 · v0.1.0</div>
+        <h1>Listract<span class="slash">/</span></h1>
+        <p class="hero-tagline">列表抽取，<br><em>不交模板税。</em></p>
+        <p class="hero-sub">一个 JSON 模型，两套原生运行时。对任意 HTML 做确定性的列表判定、主容器选择和生产线分流，支持 Python 与 Go。</p>
+        <div class="badges">
+          <span class="badge green"><i></i>公开</span><span class="badge"><i></i>Python 3.9+</span>
+          <span class="badge cyan"><i></i>Go 1.23+</span><span class="badge"><i></i>JSON 模型</span>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="#quickstart">快速开始 <span>→</span></a>
+          <a class="btn" href="#parity">阅读对拍 <span>↗</span></a>
+        </div>
+        <div class="hero-note"><span>不做 HTTP 服务</span><span>不做 CGO</span><span>不写站点选择器</span></div>
+      </div>
+
+      <aside class="pulse reveal" aria-label="仓库状态">
+        <div class="pulse-head"><span class="pulse-title">仓库状态</span><span class="live"><span class="dot"></span>在线</span></div>
+        <div class="pulse-main">
+          <div class="pulse-kicker">全量对拍</div>
+          <div class="pulse-number">1,820<span>页</span></div>
+          <div class="pulse-caption">同一 DOM · 同一 URL · 同一 JSON 模型</div>
+        </div>
+        <div class="spark" aria-hidden="true">
+          <svg viewBox="0 0 340 50" preserveAspectRatio="none">
+            <defs><linearGradient id="sparkGradZh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a7cff"/><stop offset="1" stop-color="#35d6ee"/></linearGradient></defs>
+            <path d="M0 41 C28 38 34 31 55 33 S82 39 101 32 S128 21 148 25 S178 33 194 26 S218 16 238 20 S266 31 282 22 S312 12 340 8" fill="none" stroke="url(#sparkGradZh)" stroke-width="1.6"/>
+            <path d="M0 41 C28 38 34 31 55 33 S82 39 101 32 S128 21 148 25 S178 33 194 26 S218 16 238 20 S266 31 282 22 S312 12 340 8" fill="none" stroke="url(#sparkGradZh)" stroke-width="6" opacity=".12"/>
+          </svg>
+        </div>
+        <div class="pulse-rows">
+          <div class="pulse-row"><div class="label">状态 / 页面状态<small>业务决策</small></div><div class="value">0 差异</div></div>
+          <div class="pulse-row"><div class="label">生产动作<small>fast / review / slow</small></div><div class="value">0 差异</div></div>
+          <div class="pulse-row"><div class="label">条目<small>非 URL 字段</small></div><div class="value neutral">14,227</div></div>
+          <div class="pulse-row"><div class="label">模型<small>可审计 JSON</small></div><div class="value neutral">8.4 MB</div></div>
+        </div>
+        <div class="pulse-foot"><span>对拍，不是感觉。</span><a href="#parity">查看报告 →</a></div>
+      </aside>
+    </section>
+
+    <section class="shell reveal" aria-label="关键指标">
+      <div class="metrics">
+        <div class="metric"><div class="metric-value">2</div><div class="metric-label">原生运行时</div></div>
+        <div class="metric"><div class="metric-value">134<span>+</span>162</div><div class="metric-label">特征维度</div></div>
+        <div class="metric"><div class="metric-value">85<span>ms</span></div><div class="metric-label">Go 冷启动模型加载</div></div>
+        <div class="metric"><div class="metric-value">0</div><div class="metric-label">决策差异 · 1820 页</div></div>
+      </div>
+    </section>
+
+    <section class="shell section reveal" id="why">
+      <div class="section-head">
+        <div><div class="section-kicker">为什么是 Listract</div><h2>列表就是界面。</h2></div>
+        <p>模板会腐烂，选择器会失效。Listract 把“这是不是列表”变成结构模型问题，并让答案可审计。</p>
+      </div>
+      <div class="feature-grid">
+        <article class="card">
+          <div class="card-index">01 / 结构信号</div><h3>不背模板债</h3>
+          <p>候选排序与页面级模型取代逐站规则。站点改版改变的是 DOM，不需要再养一个选择器动物园。</p>
+          <div class="card-line"></div><div class="card-meta"><span>134 维排序器</span><span>700 棵树</span></div>
+        </article>
+        <article class="card">
+          <div class="card-index">02 / 同一契约</div><h3>两套运行时，一个模型</h3>
+          <p>Python 用 lxml，Go 用 x/net/html。两边解释同一片 JSON 森林，暴露同一套语义输出；没有服务跳转，没有 CGO。</p>
+          <div class="card-line"></div><div class="card-meta"><span>Python</span><span>Go</span></div>
+        </article>
+        <article class="card">
+          <div class="card-index">03 / 生产分流</div><h3>为生产线而生</h3>
+          <p>每个结果都带状态、容器、清洗后的条目、输入健康标记和路由动作：快链路、复核，或慢速否定。</p>
+          <div class="card-line"></div><div class="card-meta"><span>fast_list</span><span>review / slow_no</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell section reveal" id="modules">
+      <div class="section-head">
+        <div><div class="section-kicker">仓库状态</div><h2>仓库内部热榜。</h2></div>
+        <p>按实际工作量排序，不按 star。这里列的是把原始 HTML 变成可辩护列表决策的关键路径。</p>
+      </div>
+      <div class="trend-grid">
+        <div class="repo-list">
+          <a class="repo-row" href="#architecture"><span class="rank">01</span><span><span class="repo-name">go/features.go</span><span class="repo-desc">134 个候选特征 · 162 个页面特征 · 命名对拍映射</span></span><span class="repo-side"><span class="lang-dot go"></span>Go <span>134+162</span></span></a>
+          <a class="repo-row" href="#quickstart"><span class="rank">02</span><span><span class="repo-name">python/listract/extractor.py</span><span class="repo-desc">一个门面。内置模型。完整的 list / no-list 路径。</span></span><span class="repo-side"><span class="lang-dot py"></span>Python <span>v0.1.0</span></span></a>
+          <a class="repo-row" href="#architecture"><span class="rank">03</span><span><span class="repo-name">go/extract.go</span><span class="repo-desc">容器融合 · 条目清洗 · production.action</span></span><span class="repo-side"><span class="lang-dot go"></span>Go <span>0.75 / 0.25</span></span></a>
+          <a class="repo-row" href="#architecture"><span class="rank">04</span><span><span class="repo-name">go/model.go</span><span class="repo-desc">纯 Go 的 JSON 树推理。没有原生扩展。</span></span><span class="repo-side"><span class="lang-dot go"></span>Go <span>700 棵树</span></span></a>
+          <a class="repo-row" href="#parity"><span class="rank">05</span><span><span class="repo-name">listract/model/</span><span class="repo-desc">8.4 MB 可审计 JSON，打进 wheel 和二进制。</span></span><span class="repo-side"><span class="lang-dot json"></span>JSON <span>sha256</span></span></a>
+        </div>
+        <aside class="quote-card">
+          <div><div class="quote-mark">“</div><div class="quote-text">判断一个列表抽取器，要看它<em>拒绝误判了哪些页面。</em></div></div>
+          <div class="quote-meta">DARWIN / 对拍笔记 #04<br>1,820 页 · 14,227 条条目<br>决策字段：0 差异</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="shell section reveal" id="architecture">
+      <div class="section-head">
+        <div><div class="section-kicker">架构</div><h2>两条证据线，一个裁决。</h2></div>
+        <p>候选证据与页面证据在容器决策处汇合。不抓页、不代理、不硬编码。</p>
+      </div>
+      <div class="mermaid-wrap">
+        <pre class="mermaid">
+flowchart TB
+  A["原始 HTML + URL"] --> B["DOM 解析"]
+  B --> C["候选生成"]
+  C --> D["134 维候选特征"]
+  C --> E["162 维页面特征"]
+  D --> F["候选排序器 · 700 树"]
+  E --> G["页面模型 · 700 树"]
+  F --> H["Top-K 候选"]
+  G --> I["list / no_list"]
+  H --> J["主容器融合<br/>0.75 模型 + 0.25 结构分"]
+  I --> J
+  J --> K["条目清洗 + URL 规范化"]
+  K --> L["production.action + input_health"]
+
+  classDef input fill:#10131c,stroke:#394154,color:#e9edf5;
+  classDef python fill:#151326,stroke:#8b5cf6,color:#e9edf5;
+  classDef page fill:#0b1720,stroke:#22d3ee,color:#e9edf5;
+  classDef output fill:#0e1a14,stroke:#3fb950,color:#e9edf5;
+  class A,B input;
+  class C,D,F,H,J,K python;
+  class E,G,I page;
+  class L output;
+        </pre>
+      </div>
+    </section>
+
+    <section class="shell section reveal" id="parity">
+      <div class="section-head">
+        <div><div class="section-kicker">质量基线</div><h2>对拍就是特性。</h2></div>
+        <p>同一输入、同一模型、两套运行时。1820 页的生产决策完全一致；数值尾部差异被记录，不隐藏。</p>
+      </div>
+      <div class="quality-grid">
+        <div class="bar-list">
+          <div class="bar-row"><div class="bar-head"><span>状态 / 页面状态</span><span>1820 / 1820</span></div><div class="bar-track"><div class="bar-fill solid" style="--w:100%"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span>生产动作</span><span>1820 / 1820</span></div><div class="bar-track"><div class="bar-fill solid" style="--w:100%"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span>条目 · 非 URL 字段</span><span>14227 / 14227</span></div><div class="bar-track"><div class="bar-fill solid" style="--w:100%"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span>list_prob</span><span>1811 / 1820 · 最大差 0.0129</span></div><div class="bar-track"><div class="bar-fill" style="--w:99.5%"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span>top_prob</span><span>1801 / 1820 · 最大差 0.0923</span></div><div class="bar-track"><div class="bar-fill" style="--w:98.9%"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span>main_selector</span><span>1819 / 1820 · 1627 路径</span></div><div class="bar-track"><div class="bar-fill" style="--w:99.9%"></div></div></div>
+        </div>
+        <aside class="quality-note">
+          <div class="tag">生产安全</div><h3>0 决策差异。</h3>
+          <p>真正路由工作的字段——状态、页面状态、生产动作、主条目数、条目数——在所有页面上一致。概率尾部差异来自 libxml2 与 x/net/html 对畸形 HTML 的容错解析。</p>
+          <div class="fine">没有规则补丁 · 没有站点白名单<br><a href="#quickstart">看实际命令 →</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="shell section reveal" id="quickstart">
+      <div class="section-head">
+        <div><div class="section-kicker">快速开始</div><h2>模型已内置。现在就能跑。</h2></div>
+        <p>无需二次下载。Python wheel 内置 JSON 模型；Go 用 go:embed 编进二进制。</p>
+      </div>
+      <div class="quick-grid">
+        <div class="code-wrap">
+          <div class="code-head">
+            <div class="tabs" role="tablist" aria-label="语言">
+              <button class="tab active" data-tab="python" role="tab" aria-selected="true">Python</button>
+              <button class="tab" data-tab="go" role="tab" aria-selected="false">Go</button>
+            </div>
+            <button class="copy" data-copy>复制</button>
+          </div>
+          <pre class="code-panel active" data-panel="python"><code><span class="c-com"># 从仓库根目录开始</span>
+<span class="c-com"># pip install -e python</span>
+from listract import ListExtractor
+
+extractor = ListExtractor()          <span class="c-com"># 内置模型</span>
+result = extractor.extract_html(raw_html, page_url)
+
+print(result["status"])               <span class="c-com"># list / no_list</span>
+print(result["main"]["selector"])     <span class="c-com"># 主容器</span>
+print(result["production"]["action"])</code></pre>
+          <pre class="code-panel" data-panel="go"><code><span class="c-com">// go build ./cmd/extract</span>
+<span class="c-key">import</span> listract <span class="c-str">"github.com/isesword/Listract/go"</span>
+
+ext, err := listract.LoadEmbedded()   <span class="c-com">// 模型在二进制里</span>
+<span class="c-key">if</span> err != <span class="c-key">nil</span> { panic(err) }
+
+result, err := ext.ExtractHTML(rawHTML, pageURL, <span class="c-key">nil</span>)
+<span class="c-key">if</span> err != <span class="c-key">nil</span> { panic(err) }
+
+fmt.Println(result.Status)
+fmt.Println(result.Production.Action)</code></pre>
+        </div>
+        <div class="install">
+          <div><span class="prompt">$</span> <strong>git clone</strong> <span data-clone>https://github.com/isesword/Listract.git</span></div>
+          <div><span class="prompt">$</span> <strong>pip install</strong> -e python</div>
+          <div><span class="prompt">$</span> <strong>cd</strong> go &amp;&amp; <strong>go</strong> test ./...</div>
+          <div style="margin-top:12px;color:var(--faint)">Python 3.9+ · Go 1.23+</div>
+          <div style="margin-top:8px;color:var(--faint)">模型已内置在两种产物中</div>
+        </div>
+      </div>
+      <div class="quick-note">完整文档：README.zh-CN.md · README.md · AGENT.md · docs/PARITY.md</div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <div class="footer-left"><img src="../assets/listract-mark.svg" alt=""><span>Listract · 列析 · 结构化列表抽取</span></div>
+    <div class="footer-links">
+      <a href="https://github.com/isesword/Listract/blob/main/README.zh-CN.md">中文 README</a><a href="https://github.com/isesword/Listract/blob/main/README.md">English README</a><a href="https://github.com/isesword/Listract/releases/tag/v0.1.0">Release</a><a href="https://github.com/isesword/Listract/blob/main/AGENT.md">AGENT</a><a href="https://github.com/isesword/Listract">GitHub ↗</a>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var repo="https://github.com/isesword/Listract";
+      document.querySelectorAll("[data-clone]").forEach(function(el){el.textContent=repo+".git";});
+      var tabs=document.querySelectorAll("[data-tab]");
+      var panels=document.querySelectorAll("[data-panel]");
+      tabs.forEach(function(tab){
+        tab.addEventListener("click",function(){
+          tabs.forEach(function(t){t.classList.toggle("active",t===tab);t.setAttribute("aria-selected",t===tab?"true":"false");});
+          panels.forEach(function(p){p.classList.toggle("active",p.dataset.panel===tab.dataset.tab);});
+        });
+      });
+      var copy=document.querySelector("[data-copy]");
+      if(copy){copy.addEventListener("click",function(){
+        var active=document.querySelector(".code-panel.active code"); if(!active)return;
+        var done=function(){copy.textContent="已复制";setTimeout(function(){copy.textContent="复制";},1400);};
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(active.innerText).then(done).catch(done);}else{done();}
+      });}
+      if("IntersectionObserver" in window){
+        var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target);}});},{threshold:.12});
+        document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+      }else{document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("visible");});}
+    })();
+  </script>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: "strict",
+      theme: "dark",
+      themeVariables: {
+        primaryColor: "#141826",
+        primaryTextColor: "#e9edf5",
+        primaryBorderColor: "#8b5cf6",
+        lineColor: "#5f6b80",
+        secondaryColor: "#0b1720",
+        tertiaryColor: "#0e1a14",
+        fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', sans-serif"
+      },
+      flowchart: { curve: "basis", padding: 18 }
+    });
+    await mermaid.run({ querySelector: ".mermaid" });
+  </script>
+</body>
+</html>

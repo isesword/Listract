@@ -1,4 +1,6 @@
-# Listract（列析）
+<p align="right"><b>English</b> · <a href="README.zh-CN.md">简体中文</a></p>
+
+# Listract
 
 <p align="center">
   <a href="https://isesword.github.io/Listract/">
@@ -7,6 +9,8 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/isesword/Listract/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/isesword/Listract/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/isesword/Listract/releases/tag/v0.1.0"><img alt="Release 0.1.0" src="https://img.shields.io/badge/release-0.1.0-8B5CF6"></a>
   <img alt="Python 3.9+" src="https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white">
   <img alt="Go 1.23+" src="https://img.shields.io/badge/Go-1.23%2B-00ADD8?logo=go&logoColor=white">
   <img alt="Model bundled" src="https://img.shields.io/badge/model-bundled-8B5CF6">
@@ -15,94 +19,88 @@
 </p>
 
 <p align="center">
-  <a href="https://isesword.github.io/Listract/">项目主页</a> ·
-  <a href="docs/PARITY.md">对拍报告</a> ·
-  <a href="docs/DISTRIBUTION.md">分发说明</a> ·
-  <a href="docs/MODEL_CONTRACT.md">模型契约</a>
+  <a href="https://isesword.github.io/Listract/">Live site</a> ·
+  <a href="https://isesword.github.io/Listract/zh/">中文主页</a> ·
+  <a href="docs/PARITY.md">Parity report</a> ·
+  <a href="docs/DISTRIBUTION.md">Distribution</a> ·
+  <a href="docs/MODEL_CONTRACT.md">Model contract</a>
 </p>
 
-> 跨语言、可复现的网页列表结构抽取引擎。
+> **Listract = List + Extract.** Structural list extraction for raw HTML — one JSON model, two native runtimes, and no model download for users.
 
-**Listract = List + Extract**。中文名「列析」：列是列表，析是解析。
+Listract is not another site-specific scraper. It answers a structural question: **given an HTML document, is the main content a list, which container is the list, what are the cleaned entries, and how should production route the result?**
 
-它解决的不是“某一家网站怎么抓”，而是更底层的一件事：**给定任意一份 HTML，判断页面主内容是不是列表，找出主列表容器，清洗条目，并给出可执行的生产分流建议**。
+The public release is **0.1.0**. The extraction model keeps its internal version **v4.3**.
 
-## 为什么需要它
+## Why Listract
 
-传统列表抽取通常依赖站点模板、CSS 选择器或人工规则。站点一改版，规则就失效；站点一多，维护成本不可控。
+Template-based extraction breaks when a site redesigns. Selector libraries grow into maintenance debt. Listract treats "is this a list?" as a structural model problem:
 
-Listract 把“列表”的结构信号变成模型问题：
+- **Candidate ranking**: generate structural candidates from the DOM and rank them with 134 features to find the most likely main list.
+- **Page-level decision**: use 162 page features to classify the document as `list` or `no_list`, avoiding article, navigation, and filter pages.
+- **Container fusion**: combine model score and structural score at 0.75 / 0.25.
+- **Entry cleaning**: normalize title, URL, date, year, keywords, detail links, and external links.
+- **Production routing**: return `fast_list`, `review`, or `slow_no` so high-confidence results can move quickly while ambiguous pages go to review.
 
-- **候选级排序**：从 DOM 中生成结构候选，用 134 维特征排序，找出最像主列表的容器。
-- **页面级判定**：用 162 维页面特征判断整页是 `list` 还是 `no_list`，避免把文章页、导航页、筛选页误判成列表。
-- **容器融合**：模型分与结构分按 0.75 / 0.25 融合，兼顾语义判断和结构稳定性。
-- **条目清洗**：统一处理标题、URL、日期、年份、关键词、详情页、外链等字段。
-- **生产分流**：输出 `fast_list`、`review`、`slow_no`，让高置信结果直接走快链路，模糊结果进入人工或慢链路。
+The goal is not one selector to rule every site. It is a testable, auditable, cross-language decision pipeline.
 
-它不追求“一个选择器打天下”，而是把列表识别拆成可测试、可对拍、可解释的多层决策。
+## Design principles
 
-## 设计原则
+**1. Model as data**
 
-**1. 模型即数据**
+The model is not hidden in code. Feature names, tree structure, leaf probabilities, and calibration points live in auditable JSON. Runtime code interprets the model; it does not quietly replace it with hand-tuned thresholds.
 
-模型不是代码里的硬编码阈值，而是仓库里的 JSON：特征名、树结构、叶节点概率、校准点全部可审计。运行时只做解释，不把规则藏进实现。
+**2. Two runtimes, one contract**
 
-**2. 两套实现，一个契约**
+Python and Go parse their own DOM, compute their own features, and traverse their own trees. They never call each other. They share one JSON model and one semantic output contract.
 
-Python 和 Go 各自解析 DOM、计算特征、遍历树，不互相调用。两边共用同一份 `model/`，用同一套 JSON 契约约束行为。
+The cost is maintaining two implementations. The benefit is a Python path for experimentation and batch work, a Go path for high-throughput embedding, and a parity suite that can compare both page by page.
 
-代价是要维护两套实现；收益是 Python 可以快速迭代，Go 可以嵌入高吞吐链路，而两者结果可以逐页对拍。
+**3. Structure first, templates last**
 
-**3. 结构优先，模板退后**
+No host allowlists. No site-specific selector patches. When the model is wrong, inspect the features and the parse tree instead of adding a rule that hides the error.
 
-不维护站点白名单，不为某一家网站写 selector 补丁。模型判错时，优先检查特征和解析树，而不是加一条规则把错误盖住。
+**4. Production-readable output**
 
-**4. 生产可解释**
+A result carries more than `list / no_list`: probability, main container, entries, production action, and input health. Upstream systems can decide whether to ingest directly or send the page to review.
 
-结果不只有 `list / no_list`，还包含概率、主容器、条目、生产动作和输入健康标记，便于上游决定“直接入库”还是“转人工复核”。
+## Architecture
 
-## 架构
+```mermaid
+flowchart TB
+  A["Raw HTML + URL"] --> B["DOM parse"]
+  B --> C["Candidate generation"]
+  C --> D["134D candidate features"]
+  C --> E["162D page features"]
+  D --> F["Candidate ranker · 700 trees"]
+  E --> G["Page model · 700 trees"]
+  F --> H["Top-K candidates"]
+  G --> I["list / no_list"]
+  H --> J["Container fusion<br/>0.75 model + 0.25 structure"]
+  I --> J
+  J --> K["Entry cleaning + URL normalization"]
+  K --> L["production.action + input_health"]
 
-```text
-raw HTML + URL
-        │
-        ▼
-   DOM 解析
-        │
-        ▼
-   候选生成（结构块 / 行 / 卡片）
-        │
-        ├──────────────┐
-        ▼              ▼
- 134 维候选特征    162 维页面特征
-        │              │
-        ▼              ▼
-  候选排序器        页面模型
-   （700 树）        （700 树）
-        │              │
-        ▼              ▼
-     Top-K        list / no_list
-        └──────┬───────┘
-               ▼
-         主容器融合选择
-               │
-               ▼
-         条目清洗与 URL 规范化
-               │
-               ▼
-     production.action + input_health
+  classDef input fill:#10131c,stroke:#394154,color:#e9edf5;
+  classDef python fill:#151326,stroke:#8b5cf6,color:#e9edf5;
+  classDef page fill:#0b1720,stroke:#22d3ee,color:#e9edf5;
+  classDef output fill:#0e1a14,stroke:#3fb950,color:#e9edf5;
+  class A,B input;
+  class C,D,F,H,J,K python;
+  class E,G,I page;
+  class L output;
 ```
 
-## 两个运行时
+## Runtimes
 
-| 运行时 | 定位 | DOM 解析 | 模型 |
+| Runtime | Best for | DOM parser | Model |
 |---|---|---|---|
-| Python | 离线批处理、实验、点击展开 | lxml | 同一份 JSON |
-| Go | 在线/高吞吐、嵌入式调用 | `x/net/html` | 同一份 JSON |
+| Python | offline batch work, experiments, click expansion | lxml | same JSON |
+| Go | online / high-throughput / embedded use | `x/net/html` | same JSON |
 
-Python 侧还包含抓取、点击展开、分页/manifest、条目更新 diff 等外围能力；Go 侧聚焦核心抽取链路，HTML 由调用方传入，不负责发 HTTP 请求。
+Python also contains fetch, click expansion, pagination/manifest, and update-diff utilities. The Go library focuses on the core extraction path. The caller supplies HTML; Go does not make HTTP requests.
 
-## 快速开始
+## Quickstart
 
 ### Python
 
@@ -119,24 +117,24 @@ extractor = ListExtractor()
 result = extractor.extract_html(raw_html, page_url)
 
 print(result["status"])                 # list / no_list
-print(result["main"]["selector"])       # 主列表容器
-print(len(result["entries"]))           # 清洗后的条目
+print(result["main"]["selector"])       # main list container
+print(len(result["entries"]))           # cleaned entries
 print(result["production"]["action"])   # fast_list / review / slow_no
 ```
 
-`ListExtractor()` 默认加载 wheel 内 `listract/model/`，不需要单独下载模型。只有要换自定义模型时，才设置 `LIST_EXTRACT_MODEL_DIR`。
+`ListExtractor()` loads `listract/model/` from inside the wheel. No separate model download is required. Set `LIST_EXTRACT_MODEL_DIR` only when overriding with a custom model.
 
-`list_extract_v4` 是 v4 运行时包名，继续保留；`listract` 是对外门面，二者指向同一套实现。
+`list_extract_v4` remains available as the v4 runtime package name; `listract` is the public facade.
 
 ### Go
 
-在你的 Go module 中引入：
+Use the module from your own Go project:
 
 ```bash
 go get github.com/isesword/Listract/go
 ```
 
-跑仓库自带示例：
+Run the repository example:
 
 ```bash
 git clone https://github.com/isesword/Listract.git
@@ -165,112 +163,118 @@ fmt.Println(result.Main.Selector)
 fmt.Println(len(result.Entries))
 ```
 
-`LoadEmbedded()` 加载编译进二进制的 JSON 模型，二进制可以直接分发；需要外置模型时用 `LoadExtractor("model")` 或 `LoadExtractor("")`（空字符串同样走内嵌模型）。
+`LoadEmbedded()` loads the JSON model compiled into the binary. For an external model directory, use `LoadExtractor("model")`; `LoadExtractor("")` also uses the embedded model.
 
-Go 的模块标识是 `github.com/isesword/Listract/go`，包名保持 `listextract`；对外 API 与模块路径解耦。
+## Output contract
 
-## 输出契约
-
-| 字段 | 含义 |
+| Field | Meaning |
 |---|---|
-| `status` | 最终业务状态：`list` / `no_list` |
-| `page_status` | 页面模型的原始状态 |
-| `list_prob` | 页面为列表的概率 |
-| `top_prob` | 主候选的模型概率 |
-| `main` | 主容器：selector、条目数、模型分、结构分 |
-| `entries` | 清洗后的条目数组 |
+| `status` | Final business status: `list` / `no_list` |
+| `page_status` | Raw page-model status |
+| `list_prob` | Probability that the page is a list |
+| `top_prob` | Model probability of the top candidate |
+| `main` | Main container: selector, entry count, model score, structural score |
+| `entries` | Cleaned entry array |
 | `production.action` | `fast_list` / `review` / `slow_no` |
-| `input_health` | 输入健康标记：空 DOM、无候选、文本过少等 |
+| `input_health` | Input health flags: empty DOM, no candidates, too little text, and similar cases |
 
-条目字段包括 `title`、`url`、`date`、`year`、`kw`、`detail`、`external`、`link_mode`、`link_status`。
+Entry fields include `title`, `url`, `date`, `year`, `kw`, `detail`, `external`, `link_mode`, and `link_status`.
 
-## 模型
+## Model
 
-`model/` 是唯一模型源：
+`model/` is the single source of truth:
 
-| 文件 | 用途 | 特征 | 树 | 节点 |
+| File | Purpose | Features | Trees | Nodes |
 |---|---|---:|---:|---:|
-| `ranker_v4.json` | 候选排序 | 134 | 700 | 167,336 |
-| `page_status_v4.json` | 页面判定 | 162 | 700 | 50,130 |
-| `policy_v4.json` | 阈值与校准 | - | - | - |
+| `ranker_v4.json` | candidate ranking | 134 | 700 | 167,336 |
+| `page_status_v4.json` | page decision | 162 | 700 | 50,130 |
+| `policy_v4.json` | thresholds and calibration | - | - | - |
 
-模型总大小约 **8.4MB**，Go 加载约 **85ms**，解析后内存约 **23MB**；单候选打分约 4.8µs，单页模型打分约 6.6µs。
+The model is about **8.4 MB**. Go cold load is about **85 ms**, parsed memory is about **23 MB**, candidate scoring is about **4.8 µs**, and page scoring is about **6.6 µs**.
 
-模型文件的大小、sha256、维度、树数记录在 `model/MANIFEST.json`。发布前两边都必须校验。
+File sizes, SHA-256 digests, dimensions, and tree counts are recorded in `model/MANIFEST.json`. Release checks must validate them.
 
-根目录 `model/` 是唯一源；为了让分发包开箱即用，仓库里有两份**生成镜像**：
+To make distribution self-contained, the repository contains two generated mirrors:
 
-- `python/listract/model/`：Python wheel 的 package data；
-- `go/model/`：Go `go:embed` 的编译输入。
+- `python/listract/model/`: package data inside the Python wheel;
+- `go/model/`: compiled into the Go binary with `go:embed`.
 
-修改模型后运行：
+After changing the root model:
 
 ```bash
 python tools/sync_model.py
 python tools/sync_model.py --check
 ```
 
-不要把镜像当第二份手工维护的模型；只改根目录，再同步。
+Do not treat the mirrors as a second hand-maintained model. Change the root model, then sync.
 
-Python wheel 与 Go 二进制的具体打包、验证方式见 [`docs/DISTRIBUTION.md`](docs/DISTRIBUTION.md)。
+See [`docs/DISTRIBUTION.md`](docs/DISTRIBUTION.md) for wheel and Go binary packaging.
 
-## 质量基线
+## Quality baseline
 
-全量 1820 页、同一份 DOM、同一 URL、同一份 JSON 模型对拍：
+Full parity run: 1,820 pages, same DOM, same URL, same JSON model.
 
-| 指标 | 结果 |
+| Metric | Result |
 |---|---:|
-| `status` / `page_status` | 1820 / 1820 一致 |
-| `production.action` | 1820 / 1820 一致 |
-| `main_n` | 1820 / 1820 一致 |
-| entries 条数 | 1820 / 1820 一致 |
-| entries 非 URL 字段 | 14227 / 14227 条一致 |
-| `list_prob` | 1811 / 1820，最大差 0.0129 |
-| `top_prob` | 1801 / 1820，最大差 0.0923 |
-| `main_selector` | 1819 / 1820，仅 1627 祖先路径不同 |
+| `status` / `page_status` | 1820 / 1820 identical |
+| `production.action` | 1820 / 1820 identical |
+| `main_n` | 1820 / 1820 identical |
+| Entry count | 1820 / 1820 identical |
+| Non-URL entry fields | 14227 / 14227 identical |
+| `list_prob` | 1811 / 1820, max delta 0.0129 |
+| `top_prob` | 1801 / 1820, max delta 0.0923 |
+| `main_selector` | 1819 / 1820; 1627 differ only by ancestor path |
 
-生产决策相关字段全部 0 差异。剩余差异集中在 libxml2 与 `x/net/html` 对畸形 HTML 的容错解析，以及少量 URL 字符串规范化；没有用规则或阈值补丁掩盖。完整方法与差异页清单见 [`docs/PARITY.md`](docs/PARITY.md)。
+All production decision fields have zero differences. Remaining differences come from libxml2 vs `x/net/html` recovery on malformed HTML and a small amount of URL normalization. No rule patches hide them. See [`docs/PARITY.md`](docs/PARITY.md) for the method and the differing pages.
 
-## 仓库结构
+## Repository layout
 
 ```text
 Listract/
-├── model/                     JSON 模型与清单
+├── model/                     canonical JSON model and manifest
 ├── python/
-│   ├── listract/              对外门面 + 内置模型
-│   ├── list_extract_v4/       v4 Python 运行时
-│   └── tests/                 模型契约、生产分流、门面测试
-├── go/                        Go 运行时与命令入口
-│   ├── embed.go                go:embed 内置模型
-│   ├── model/                 内嵌模型镜像
-│   ├── model.go               JSON 树推理
-│   ├── candidate.go           候选生成
-│   ├── features.go            134 / 162 维特征
-│   ├── extractor.go           排序与页面状态
-│   ├── extract.go             容器、条目、生产分流
+│   ├── listract/              public facade + bundled model
+│   ├── list_extract_v4/       v4 Python runtime
+│   └── tests/                 model, production, facade tests
+├── go/                        Go runtime and command entry points
+│   ├── embed.go               go:embed bundled model
+│   ├── model/                 embedded model mirror
+│   ├── model.go               JSON tree inference
+│   ├── candidate.go            candidate generation
+│   ├── features.go             134 / 162 feature implementation
+│   ├── extractor.go            ranking and page status
+│   ├── extract.go              container, entries, production routing
 │   └── cmd/                   extract / batch / features / bench / verify
-├── .github/workflows/          CI 与 GitHub Pages 自动发布
+├── .github/
+│   ├── workflows/             CI + GitHub Pages
+│   └── ISSUE_TEMPLATE/        structured issue forms
 ├── docs/
-│   ├── assets/                 主页样式、Logo、社交预览图
-│   ├── index.html              GitHub Pages 项目主页
-│   ├── DISTRIBUTION.md         内置模型与分发方式
-│   ├── MODEL_CONTRACT.md      JSON 模型契约
-│   └── PARITY.md              全量对拍方法与结果
+│   ├── assets/                site styles, logo, social preview
+│   ├── index.html             English GitHub Pages site
+│   ├── zh/index.html          Chinese GitHub Pages site
+│   ├── DISTRIBUTION.md        bundled model and distribution
+│   ├── MODEL_CONTRACT.md      JSON model contract
+│   └── PARITY.md              full parity method and results
 ├── tools/
-│   ├── export_page_vectors.py Python 特征向量导出
-│   └── sync_model.py          根模型同步到 Python / Go 镜像
-├── AGENT.md                    给后续 AI 与工程协作者的仓库工作约定
-└── LICENSE                     MIT
+│   ├── export_page_vectors.py Python feature vector export
+│   └── sync_model.py          sync root model to Python / Go mirrors
+├── AGENT.md                   engineering rules for future contributors
+├── CITATION.cff               citation metadata
+├── CODE_OF_CONDUCT.md          community conduct
+├── CONTRIBUTING.md            contribution guide
+├── SECURITY.md                security policy
+├── README.zh-CN.md            Chinese README
+└── LICENSE                    MIT
 ```
 
-## 边界
+## Boundaries
 
-- 不做 HTTP 服务，不做 Go 调 Python，不做 CGO 嵌 CPython。
-- Go 核心库不抓网页；HTML 由上游传入。需要点击展开时，由上游传入 `clickLinks`。
-- 不维护站点白名单、host 规则或 selector 补丁。
-- Python 的 `click_resolver`、`fetch`、`manifest`、`update` 暂未移植到 Go；这是当前明确的边界，不是遗漏。
+- No HTTP service; no Go-to-Python call; no CGO embedding of CPython.
+- The Go core library does not fetch pages. HTML is supplied by the caller. For click expansion, the caller passes `clickLinks`.
+- No host allowlists or selector patches.
+- Python `click_resolver`, `fetch`, `manifest`, and `update` are not ported to Go. This is an explicit boundary, not an omission.
 
-## 开发与验证
+## Development
 
 ```bash
 # Python
@@ -282,8 +286,16 @@ go test ./...
 go vet ./...
 ```
 
-全量批处理与对拍方法见 [`docs/PARITY.md`](docs/PARITY.md)。改模型、改特征或改 API 前，先读 [`AGENT.md`](AGENT.md) 和 [`docs/MODEL_CONTRACT.md`](docs/MODEL_CONTRACT.md)。
+For full batch processing and parity, see [`docs/PARITY.md`](docs/PARITY.md). Before changing the model, features, or API, read [`AGENT.md`](AGENT.md) and [`docs/MODEL_CONTRACT.md`](docs/MODEL_CONTRACT.md).
 
-## 许可证
+## GitHub-native
 
-MIT。可以商用、修改、分发；保留版权与许可声明即可。模型 JSON 随代码一同分发。
+- **Live site**: English and Chinese pages, deployed by GitHub Pages.
+- **Release**: tagged assets, wheel, and source bundle under Releases.
+- **CI**: Python 3.9 / 3.12, Go test/vet/build, and an assertion that the wheel contains the model.
+- **Community**: issue forms, pull request template, security policy, and contribution guide.
+- **Citation**: `CITATION.cff` enables GitHub's “Cite this repository” action.
+
+## License
+
+MIT. Commercial use, modification, and redistribution are allowed; keep the copyright and license notice. The JSON model ships with the code under the same license.

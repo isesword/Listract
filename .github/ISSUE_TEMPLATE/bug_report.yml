@@ -1,0 +1,48 @@
+name: Bug report
+description: Report a reproducible extraction or runtime bug
+title: "[bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: "Please reduce the report to a minimal HTML fixture when possible."
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the observed behavior and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction
+      description: Commands, input HTML, URL, and the smallest code sample that reproduces the issue.
+      render: shell
+    validations:
+      required: true
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Runtime
+      options:
+        - Python
+        - Go
+        - Both
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Release version, commit, or wheel filename.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python or Go version, and any relevant dependency versions.
+    validations:
+      required: false

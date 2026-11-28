@@ -15,6 +15,10 @@
   <meta name="twitter:description" content="One JSON model. Two native runtimes. Deterministic list detection, container selection, and production routing.">
   <meta name="twitter:image" content="https://isesword.github.io/Listract/assets/social-preview.png">
   <link rel="canonical" href="https://isesword.github.io/Listract/">
+  <link rel="alternate" hreflang="en" href="https://isesword.github.io/Listract/">
+  <link rel="alternate" hreflang="zh-CN" href="https://isesword.github.io/Listract/zh/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
   <title>Listract · Structural list extraction</title>
   <link rel="icon" href="assets/listract-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
@@ -32,6 +36,7 @@
       </nav>
       <div class="nav-right">
         <span class="pill"><span class="dot"></span>Public repo</span>
+        <a class="lang-link" href="zh/" hreflang="zh-CN">中文</a>
         <a class="ghost-link" data-repo-link href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
       </div>
     </div>
@@ -40,7 +45,7 @@
   <main>
     <section class="shell hero">
       <div class="hero-copy reveal">
-        <div class="eyebrow"><span class="bar"></span>Open source · v4.3</div>
+        <div class="eyebrow"><span class="bar"></span>Open source · v0.1.0</div>
         <h1>Listract<span class="slash">/</span></h1>
         <p class="hero-tagline">List extraction,<br><em>without the template tax.</em></p>
         <p class="hero-sub">One JSON model. Two native runtimes. Deterministic list detection, container selection, and production routing for Python and Go.</p>
@@ -120,7 +125,7 @@
       <div class="trend-grid">
         <div class="repo-list">
           <a class="repo-row" href="#architecture"><span class="rank">01</span><span><span class="repo-name">go/features.go</span><span class="repo-desc">134 candidate features · 162 page features · named parity map</span></span><span class="repo-side"><span class="lang-dot go"></span>Go <span>134+162</span></span></a>
-          <a class="repo-row" href="#quickstart"><span class="rank">02</span><span><span class="repo-name">python/listract/extractor.py</span><span class="repo-desc">One facade. Bundled model. The whole list/no-list path.</span></span><span class="repo-side"><span class="lang-dot py"></span>Python <span>v4.3</span></span></a>
+          <a class="repo-row" href="#quickstart"><span class="rank">02</span><span><span class="repo-name">python/listract/extractor.py</span><span class="repo-desc">One facade. Bundled model. The whole list/no-list path.</span></span><span class="repo-side"><span class="lang-dot py"></span>Python <span>v0.1.0</span></span></a>
           <a class="repo-row" href="#architecture"><span class="rank">03</span><span><span class="repo-name">go/extract.go</span><span class="repo-desc">Container fusion · entry cleaning · production.action</span></span><span class="repo-side"><span class="lang-dot go"></span>Go <span>0.75 / 0.25</span></span></a>
           <a class="repo-row" href="#architecture"><span class="rank">04</span><span><span class="repo-name">go/model.go</span><span class="repo-desc">JSON tree inference in pure Go. No native extension.</span></span><span class="repo-side"><span class="lang-dot go"></span>Go <span>700 trees</span></span></a>
           <a class="repo-row" href="#parity"><span class="rank">05</span><span><span class="repo-name">listract/model/</span><span class="repo-desc">8.4 MB of auditable JSON, bundled into wheel and binary.</span></span><span class="repo-side"><span class="lang-dot json"></span>JSON <span>sha256</span></span></a>
@@ -137,27 +142,31 @@
         <div><div class="section-kicker">Architecture</div><h2>Two lanes. One verdict.</h2></div>
         <p>Candidate evidence and page evidence meet at a container decision. Nothing is fetched, proxied, or hand-waved.</p>
       </div>
-      <div class="flow">
-        <div class="flow-grid">
-          <div class="flow-lane">
-            <div class="flow-label">CANDIDATE LANE</div>
-            <div class="node"><i></i><div><b>Candidate generation</b><small>rows · cards · structural blocks</small></div></div>
-            <div class="node"><i></i><div><b>134D candidate vector</b><small>density · repetition · context</small></div></div>
-            <div class="node"><i></i><div><b>Ranker · 700 trees</b><small>model score + structural evidence</small></div></div>
-          </div>
-          <div class="flow-lane">
-            <div class="flow-label">PAGE LANE</div>
-            <div class="node cyan"><i></i><div><b>Page analysis</b><small>prose · chrome · pagination · filters</small></div></div>
-            <div class="node cyan"><i></i><div><b>162D page vector</b><small>top-K plus global page evidence</small></div></div>
-            <div class="node cyan"><i></i><div><b>Page model · 700 trees</b><small>list / no_list probability</small></div></div>
-          </div>
-          <div class="flow-join">
-            <span class="join-label">JOIN</span>
-            <div class="node green"><i></i><div><b>Container fusion · 0.75 model + 0.25 structure</b><small>select the main list, then clean and route entries</small></div></div>
-            <span class="arrow">→</span>
-            <div class="node green"><i></i><div><b>Extraction</b><small>main · entries · production.action</small></div></div>
-          </div>
-        </div>
+      <div class="mermaid-wrap">
+        <pre class="mermaid">
+flowchart TB
+  A["Raw HTML + URL"] --> B["DOM parse"]
+  B --> C["Candidate generation"]
+  C --> D["134D candidate features"]
+  C --> E["162D page features"]
+  D --> F["Candidate ranker · 700 trees"]
+  E --> G["Page model · 700 trees"]
+  F --> H["Top-K candidates"]
+  G --> I["list / no_list"]
+  H --> J["Container fusion<br/>0.75 model + 0.25 structure"]
+  I --> J
+  J --> K["Entry cleaning + URL normalization"]
+  K --> L["production.action + input_health"]
+
+  classDef input fill:#10131c,stroke:#394154,color:#e9edf5;
+  classDef python fill:#151326,stroke:#8b5cf6,color:#e9edf5;
+  classDef page fill:#0b1720,stroke:#22d3ee,color:#e9edf5;
+  classDef output fill:#0e1a14,stroke:#3fb950,color:#e9edf5;
+  class A,B input;
+  class C,D,F,H,J,K python;
+  class E,G,I page;
+  class L output;
+        </pre>
       </div>
     </section>
 
@@ -234,7 +243,7 @@ fmt.Println(result.Production.Action)</code></pre>
   <footer class="shell footer">
     <div class="footer-left"><img src="assets/listract-mark.svg" alt=""><span>Listract · 列析 · structural list extraction</span></div>
     <div class="footer-links">
-      <a data-repo-file="README.md" href="https://github.com/isesword/Listract/blob/main/README.md">README</a><a data-repo-file="AGENT.md" href="https://github.com/isesword/Listract/blob/main/AGENT.md">AGENT</a><a data-repo-file="docs/PARITY.md" href="https://github.com/isesword/Listract/blob/main/docs/PARITY.md">PARITY</a><a data-repo-file="docs/DISTRIBUTION.md" href="https://github.com/isesword/Listract/blob/main/docs/DISTRIBUTION.md">DISTRIBUTION</a>
+      <a data-repo-file="README.md" href="https://github.com/isesword/Listract/blob/main/README.md">README</a><a data-repo-file="README.zh-CN.md" href="https://github.com/isesword/Listract/blob/main/README.zh-CN.md">中文 README</a><a href="https://github.com/isesword/Listract/releases/tag/v0.1.0">RELEASE</a><a data-repo-file="docs/PARITY.md" href="https://github.com/isesword/Listract/blob/main/docs/PARITY.md">PARITY</a><a data-repo-file="docs/DISTRIBUTION.md" href="https://github.com/isesword/Listract/blob/main/docs/DISTRIBUTION.md">DISTRIBUTION</a>
       <a data-repo-link href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
     </div>
   </footer>
@@ -266,6 +275,25 @@ fmt.Println(result.Production.Action)</code></pre>
         document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
       }else{document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("visible");});}
     })();
+  </script>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: "strict",
+      theme: "dark",
+      themeVariables: {
+        primaryColor: "#141826",
+        primaryTextColor: "#e9edf5",
+        primaryBorderColor: "#8b5cf6",
+        lineColor: "#5f6b80",
+        secondaryColor: "#0b1720",
+        tertiaryColor: "#0e1a14",
+        fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif"
+      },
+      flowchart: { curve: "basis", padding: 18 }
+    });
+    await mermaid.run({ querySelector: ".mermaid" });
   </script>
 </body>
 </html>
