@@ -70,6 +70,15 @@ Python 和 Go 各自解析 DOM、计算特征、遍历树，不互相调用。�
 
 ## 架构
 
+<p align="center">
+  <img src="docs/assets/architecture.svg" alt="Listract 架构图，由 Mermaid 渲染" width="600">
+</p>
+
+上图由下方 Mermaid 源码渲染；GitHub Pages 主页会直接渲染同一份 Mermaid。
+
+<details>
+<summary>Mermaid source</summary>
+
 ```mermaid
 flowchart TB
   A["原始 HTML + URL"] --> B["DOM 解析"]
@@ -94,6 +103,8 @@ flowchart TB
   class E,G,I page;
   class L output;
 ```
+
+</details>
 
 ## 两个运行时
 
@@ -297,6 +308,7 @@ go vet ./...
 ## GitHub 展示
 
 - **双语主页**：英文 `/`、中文 `/zh/`，由 GitHub Pages 自动发布。
+- **Mermaid 架构图**：README 展示由 Mermaid 渲染的 SVG，源码收在 details 折叠块；主页直接渲染同一份 Mermaid。
 - **Release**：`v0.1.0` 附带 wheel、源码包和双语说明。
 - **CI**：Python 3.9 / 3.12、Go test/vet/build、wheel 内置模型断言。
 - **社区健康文件**：issue 表单、PR 模板、安全策略、贡献指南。

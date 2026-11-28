@@ -66,6 +66,15 @@ A result carries more than `list / no_list`: probability, main container, entrie
 
 ## Architecture
 
+<p align="center">
+  <img src="docs/assets/architecture.svg" alt="Listract architecture, rendered from Mermaid" width="600">
+</p>
+
+The diagram above is rendered from the Mermaid source below. The GitHub Pages site renders the same Mermaid live.
+
+<details>
+<summary>Mermaid source</summary>
+
 ```mermaid
 flowchart TB
   A["Raw HTML + URL"] --> B["DOM parse"]
@@ -90,6 +99,8 @@ flowchart TB
   class E,G,I page;
   class L output;
 ```
+
+</details>
 
 ## Runtimes
 
@@ -291,6 +302,7 @@ For full batch processing and parity, see [`docs/PARITY.md`](docs/PARITY.md). Be
 ## GitHub-native
 
 - **Live site**: English and Chinese pages, deployed by GitHub Pages.
+- **Mermaid architecture**: the README embeds a Mermaid-rendered SVG and keeps the source in a details block; the live site renders the same Mermaid.
 - **Release**: tagged assets, wheel, and source bundle under Releases.
 - **CI**: Python 3.9 / 3.12, Go test/vet/build, and an assertion that the wheel contains the model.
 - **Community**: issue forms, pull request template, security policy, and contribution guide.
