@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;width:1280px;height:640px;overflow:hidden;background:#07080c;color:#e9edf5;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  body{position:relative}
+  .glow{position:absolute;inset:0;background:
+    radial-gradient(560px 340px at 14% 10%,rgba(139,92,246,.26),transparent 70%),
+    radial-gradient(500px 300px at 84% 2%,rgba(34,211,238,.14),transparent 70%),
+    linear-gradient(180deg,rgba(10,12,18,.85),#07080c 70%)}
+  .grid{position:absolute;inset:0;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(180deg,rgba(0,0,0,.85),transparent 80%)}
+  .wrap{position:relative;width:1180px;height:640px;margin:0 auto;padding:54px 0 0;display:grid;grid-template-columns:1.12fr .88fr;gap:54px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand img{width:42px;height:42px}
+  .brand b{font-size:20px;letter-spacing:-.03em}
+  .brand span{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;font-size:11px;color:#626b7d;letter-spacing:.12em}
+  .eyebrow{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9a7cff;margin-top:56px}
+  h1{font-size:126px;line-height:.82;letter-spacing:-.07em;margin:18px 0 26px;font-weight:760}
+  h1 span{color:#4d5565;font-weight:400}
+  .tag{font-size:34px;line-height:1.12;letter-spacing:-.035em;color:#dbe4f2;margin:0}
+  .tag em{font-style:normal;background:linear-gradient(90deg,#fff,#c4b5fd 56%,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:13px;line-height:1.7;color:#9099aa;max-width:600px;margin:18px 0 0}
+  .stats{display:flex;gap:0;margin-top:31px;border-top:1px solid #252b38;border-bottom:1px solid #252b38;width:610px}
+  .stat{padding:14px 20px 13px 0;margin-right:24px;border-right:1px solid #1a1f2b;min-width:112px}
+  .stat:last-child{border-right:0;margin-right:0}
+  .stat b{display:block;font-size:23px;letter-spacing:-.04em}
+  .stat small{display:block;font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;font-size:8px;letter-spacing:.1em;color:#626b7d;text-transform:uppercase;margin-top:7px}
+  .badges{display:flex;gap:7px;margin-top:24px}
+  .badge{border:1px solid #252b38;border-radius:7px;padding:5px 8px;background:rgba(255,255,255,.025);font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;font-size:9px;color:#c4cbd8}
+  .card{position:relative;margin-top:20px;border:1px solid #252b38;border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012) 44%,transparent 76%),rgba(15,18,26,.8);box-shadow:0 32px 100px rgba(0,0,0,.4);overflow:hidden;height:536px}
+  .card:before{content:"";position:absolute;inset:0;background:radial-gradient(300px 180px at 85% 0%,rgba(53,214,238,.14),transparent 70%);pointer-events:none}
+  .card-head{display:flex;justify-content:space-between;align-items:center;padding:21px 23px 0;font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;font-size:10px;letter-spacing:.1em;color:#c9d2e2;text-transform:uppercase}
+  .live{color:#3fb950;border:1px solid rgba(63,185,80,.24);border-radius:6px;padding:4px 6px;background:rgba(63,185,80,.06)}
+  .big{padding:30px 23px 0;position:relative}
+  .big small{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;font-size:10px;letter-spacing:.1em;color:#626b7d}
+  .big strong{display:block;font-size:86px;line-height:.9;letter-spacing:-.06em;margin-top:10px;font-weight:760}
+  .big strong span{font-size:17px;color:#9099aa;letter-spacing:0;font-weight:500;margin-left:8px}
+  .big p{font-size:13px;color:#9099aa;margin:12px 0 0}
+  .spark{height:70px;margin:18px 23px 0;border-bottom:1px solid #1a1f2b;position:relative}
+  .spark svg{position:absolute;inset:0;width:100%;height:100%}
+  .rows{padding:0 23px;position:relative}
+  .row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(37,43,56,.55);padding:11px 0;gap:20px}
+  .row .l{font-size:12px;color:#c8d0dd}
+  .row .l small{display:block;font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;font-size:8px;color:#626b7d;margin-top:3px}
+  .row .v{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;font-size:10px;color:#3fb950}
+  .row .v.n{color:#c6cede}
+  .foot{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;border-top:1px solid #1a1f2b;padding:13px 23px;font-size:11px;color:#9099aa;background:rgba(255,255,255,.012)}
+  .foot span:last-child{color:#9a7cff}
+</style>
+</head>
+<body>
+  <div class="glow"></div><div class="grid"></div>
+  <div class="wrap">
+    <div>
+      <div class="brand"><img src="listract-mark.svg" alt=""><b>Listract</b><span>列析</span></div>
+      <div class="eyebrow">Open source · v4.3</div>
+      <h1>Listract<span>/</span></h1>
+      <p class="tag">List extraction,<br><em>without the template tax.</em></p>
+      <p class="sub">One JSON model. Two native runtimes. Deterministic list detection, container selection, and production routing for Python and Go.</p>
+      <div class="stats">
+        <div class="stat"><b>1,820</b><small>parity pages</small></div>
+        <div class="stat"><b>0</b><small>decision diffs</small></div>
+        <div class="stat"><b>14,227</b><small>entries aligned</small></div>
+        <div class="stat"><b>8.4 MB</b><small>model included</small></div>
+      </div>
+      <div class="badges"><span class="badge">Python 3.9+</span><span class="badge">Go 1.23+</span><span class="badge">JSON model</span><span class="badge">No model download</span></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>Repository pulse</span><span class="live">LIVE</span></div>
+      <div class="big"><small>FULL-SCALE PARITY</small><strong>1,820<span>pages</span></strong><p>same DOM · same URL · same JSON model</p></div>
+      <div class="spark"><svg viewBox="0 0 390 70" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#9a7cff"/><stop offset="1" stop-color="#35d6ee"/></linearGradient></defs><path d="M0 57 C30 54 38 44 63 47 S94 55 116 45 S147 28 170 34 S203 46 222 36 S249 21 274 27 S305 43 325 31 S360 16 390 11" fill="none" stroke="url(#g)" stroke-width="2"/><path d="M0 57 C30 54 38 44 63 47 S94 55 116 45 S147 28 170 34 S203 46 222 36 S249 21 274 27 S305 43 325 31 S360 16 390 11" fill="none" stroke="url(#g)" stroke-width="9" opacity=".13"/></svg></div>
+      <div class="rows">
+        <div class="row"><div class="l">status / page_status<small>business decision</small></div><div class="v">0 diff</div></div>
+        <div class="row"><div class="l">production.action<small>fast / review / slow</small></div><div class="v">0 diff</div></div>
+        <div class="row"><div class="l">entries<small>non-URL fields</small></div><div class="v n">14,227</div></div>
+        <div class="row"><div class="l">model<small>auditable JSON</small></div><div class="v n">8.4 MB</div></div>
+      </div>
+      <div class="foot"><span>Parity, not vibes.</span><span>github.com/isesword/Listract →</span></div>
+    </div>
+  </div>
+</body>
+</html>

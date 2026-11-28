@@ -1,0 +1,33 @@
+{
+  "ranker_v4.json": {
+    "bytes": 6565652,
+    "sha256": "753f654ea346a77c28528991cbb58f0b01e6b516d7e8df8a8cf56ed00ebc424f",
+    "features": 134,
+    "trees": 700,
+    "nodes": 167336,
+    "classes": [
+      0,
+      1
+    ]
+  },
+  "page_status_v4.json": {
+    "bytes": 1825349,
+    "sha256": "62f850a495ad9623b00a08516632db59853d62c18a11219cb4da1cd1b4e30dc5",
+    "features": 162,
+    "trees": 700,
+    "nodes": 50130,
+    "classes": [
+      0,
+      1
+    ]
+  },
+  "policy_v4.json": {
+    "bytes": 1775,
+    "sha256": "d1b7dda96aa4ef6d07aef54ab66b3aa840d90ca6faefa511c2b2e465134e346c",
+    "threshold": 0.3,
+    "source": "host-grouped 5-fold OOF; highest threshold with verified FN=0"
+  },
+  "version": "v4.3",
+  "model_format": "json",
+  "shared": true
+}

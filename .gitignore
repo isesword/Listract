@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+build/
+*.egg-info/
+*.whl
+.DS_Store
+
+# Go binaries built at the module root
+/go/extract
+/go/batch
+/go/features
+/go/bench
+/go/verify
+/go/debug

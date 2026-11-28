@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Listract — structural list extraction for Python and Go. One JSON model, two native runtimes, zero model downloads.">
+  <meta name="theme-color" content="#07080c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Listract · Structural list extraction">
+  <meta property="og:description" content="One JSON model. Two native runtimes. Deterministic list detection, container selection, and production routing for Python and Go.">
+  <meta property="og:url" content="https://isesword.github.io/Listract/">
+  <meta property="og:image" content="https://isesword.github.io/Listract/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Listract · Structural list extraction">
+  <meta name="twitter:description" content="One JSON model. Two native runtimes. Deterministic list detection, container selection, and production routing.">
+  <meta name="twitter:image" content="https://isesword.github.io/Listract/assets/social-preview.png">
+  <link rel="canonical" href="https://isesword.github.io/Listract/">
+  <title>Listract · Structural list extraction</title>
+  <link rel="icon" href="assets/listract-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body id="top">
+  <header class="topbar">
+    <div class="shell nav">
+      <a class="brand" href="#top" aria-label="Listract home">
+        <img src="assets/listract-mark.svg" alt="">
+        <span class="brand-name">Listract</span>
+        <span class="brand-sub">列析</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#why">Why</a><a href="#architecture">Architecture</a><a href="#parity">Parity</a><a href="#quickstart">Quickstart</a>
+      </nav>
+      <div class="nav-right">
+        <span class="pill"><span class="dot"></span>Public repo</span>
+        <a class="ghost-link" data-repo-link href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="shell hero">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="bar"></span>Open source · v4.3</div>
+        <h1>Listract<span class="slash">/</span></h1>
+        <p class="hero-tagline">List extraction,<br><em>without the template tax.</em></p>
+        <p class="hero-sub">One JSON model. Two native runtimes. Deterministic list detection, container selection, and production routing for Python and Go.</p>
+        <div class="badges">
+          <span class="badge green"><i></i>Public</span><span class="badge"><i></i>Python 3.9+</span>
+          <span class="badge cyan"><i></i>Go 1.23+</span><span class="badge"><i></i>JSON model</span>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="#quickstart">Quickstart <span>→</span></a>
+          <a class="btn" href="#parity">Read the parity <span>↗</span></a>
+        </div>
+        <div class="hero-note"><span>No HTTP service</span><span>No CGO</span><span>No site-specific selectors</span></div>
+      </div>
+
+      <aside class="pulse reveal" aria-label="Repository pulse">
+        <div class="pulse-head"><span class="pulse-title">Repository pulse</span><span class="live"><span class="dot"></span>LIVE</span></div>
+        <div class="pulse-main">
+          <div class="pulse-kicker">FULL-SCALE PARITY</div>
+          <div class="pulse-number">1,820<span>pages</span></div>
+          <div class="pulse-caption">same DOM · same URL · same JSON model</div>
+        </div>
+        <div class="spark" aria-hidden="true">
+          <svg viewBox="0 0 340 50" preserveAspectRatio="none">
+            <defs><linearGradient id="sparkGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a7cff"/><stop offset="1" stop-color="#35d6ee"/></linearGradient></defs>
+            <path d="M0 41 C28 38 34 31 55 33 S82 39 101 32 S128 21 148 25 S178 33 194 26 S218 16 238 20 S266 31 282 22 S312 12 340 8" fill="none" stroke="url(#sparkGrad)" stroke-width="1.6"/>
+            <path d="M0 41 C28 38 34 31 55 33 S82 39 101 32 S128 21 148 25 S178 33 194 26 S218 16 238 20 S266 31 282 22 S312 12 340 8" fill="none" stroke="url(#sparkGrad)" stroke-width="6" opacity=".12"/>
+          </svg>
+        </div>
+        <div class="pulse-rows">
+          <div class="pulse-row"><div class="label">status / page_status<small>business decision</small></div><div class="value">0 diff</div></div>
+          <div class="pulse-row"><div class="label">production.action<small>fast / review / slow</small></div><div class="value">0 diff</div></div>
+          <div class="pulse-row"><div class="label">entries<small>non-URL fields</small></div><div class="value neutral">14,227</div></div>
+          <div class="pulse-row"><div class="label">model<small>auditable JSON</small></div><div class="value neutral">8.4 MB</div></div>
+        </div>
+        <div class="pulse-foot"><span>Parity, not vibes.</span><a href="#parity">View report →</a></div>
+      </aside>
+    </section>
+
+    <section class="shell reveal" aria-label="Key metrics">
+      <div class="metrics">
+        <div class="metric"><div class="metric-value">2</div><div class="metric-label">Native runtimes</div></div>
+        <div class="metric"><div class="metric-value">134<span>+</span>162</div><div class="metric-label">Feature dimensions</div></div>
+        <div class="metric"><div class="metric-value">85<span>ms</span></div><div class="metric-label">Go cold model load</div></div>
+        <div class="metric"><div class="metric-value">0</div><div class="metric-label">Decision diffs · 1820 pages</div></div>
+      </div>
+    </section>
+
+    <section class="shell section reveal" id="why">
+      <div class="section-head">
+        <div><div class="section-kicker">Why Listract</div><h2>The list is the interface.</h2></div>
+        <p>Templates rot. Selectors break. Listract treats “is this a list?” as a structural model problem — and keeps the answer auditable.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="card">
+          <div class="card-index">01 / SIGNAL</div><h3>No template debt</h3>
+          <p>Candidate ranking and a page-level model replace site-by-site rules. A redesign changes the DOM; it does not require a new selector zoo.</p>
+          <div class="card-line"></div><div class="card-meta"><span>134D ranker</span><span>700 trees</span></div>
+        </article>
+        <article class="card">
+          <div class="card-index">02 / CONTRACT</div><h3>Two runtimes, one model</h3>
+          <p>Python uses lxml. Go uses x/net/html. Both interpret the same JSON forests and expose the same semantic output — no service hop, no CGO.</p>
+          <div class="card-line"></div><div class="card-meta"><span>Python</span><span>Go</span></div>
+        </article>
+        <article class="card">
+          <div class="card-index">03 / TRIAGE</div><h3>Built for production</h3>
+          <p>Every result carries a status, a container, clean entries, input health, and a routing action: fast list, review, or slow no.</p>
+          <div class="card-line"></div><div class="card-meta"><span>fast_list</span><span>review / slow_no</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell section reveal" id="modules">
+      <div class="section-head">
+        <div><div class="section-kicker">Repository pulse</div><h2>Trending inside the repo.</h2></div>
+        <p>Ranked by the work they do, not by stars. These are the paths that turn raw HTML into a defensible list decision.</p>
+      </div>
+      <div class="trend-grid">
+        <div class="repo-list">
+          <a class="repo-row" href="#architecture"><span class="rank">01</span><span><span class="repo-name">go/features.go</span><span class="repo-desc">134 candidate features · 162 page features · named parity map</span></span><span class="repo-side"><span class="lang-dot go"></span>Go <span>134+162</span></span></a>
+          <a class="repo-row" href="#quickstart"><span class="rank">02</span><span><span class="repo-name">python/listract/extractor.py</span><span class="repo-desc">One facade. Bundled model. The whole list/no-list path.</span></span><span class="repo-side"><span class="lang-dot py"></span>Python <span>v4.3</span></span></a>
+          <a class="repo-row" href="#architecture"><span class="rank">03</span><span><span class="repo-name">go/extract.go</span><span class="repo-desc">Container fusion · entry cleaning · production.action</span></span><span class="repo-side"><span class="lang-dot go"></span>Go <span>0.75 / 0.25</span></span></a>
+          <a class="repo-row" href="#architecture"><span class="rank">04</span><span><span class="repo-name">go/model.go</span><span class="repo-desc">JSON tree inference in pure Go. No native extension.</span></span><span class="repo-side"><span class="lang-dot go"></span>Go <span>700 trees</span></span></a>
+          <a class="repo-row" href="#parity"><span class="rank">05</span><span><span class="repo-name">listract/model/</span><span class="repo-desc">8.4 MB of auditable JSON, bundled into wheel and binary.</span></span><span class="repo-side"><span class="lang-dot json"></span>JSON <span>sha256</span></span></a>
+        </div>
+        <aside class="quote-card">
+          <div><div class="quote-mark">“</div><div class="quote-text">A list extractor should be judged by the pages it <em>refuses to misclassify.</em></div></div>
+          <div class="quote-meta">DARWIN / PARITY NOTE #04<br>1,820 pages · 14,227 entries<br>decision fields: 0 diff</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="shell section reveal" id="architecture">
+      <div class="section-head">
+        <div><div class="section-kicker">Architecture</div><h2>Two lanes. One verdict.</h2></div>
+        <p>Candidate evidence and page evidence meet at a container decision. Nothing is fetched, proxied, or hand-waved.</p>
+      </div>
+      <div class="flow">
+        <div class="flow-grid">
+          <div class="flow-lane">
+            <div class="flow-label">CANDIDATE LANE</div>
+            <div class="node"><i></i><div><b>Candidate generation</b><small>rows · cards · structural blocks</small></div></div>
+            <div class="node"><i></i><div><b>134D candidate vector</b><small>density · repetition · context</small></div></div>
+            <div class="node"><i></i><div><b>Ranker · 700 trees</b><small>model score + structural evidence</small></div></div>
+          </div>
+          <div class="flow-lane">
+            <div class="flow-label">PAGE LANE</div>
+            <div class="node cyan"><i></i><div><b>Page analysis</b><small>prose · chrome · pagination · filters</small></div></div>
+            <div class="node cyan"><i></i><div><b>162D page vector</b><small>top-K plus global page evidence</small></div></div>
+            <div class="node cyan"><i></i><div><b>Page model · 700 trees</b><small>list / no_list probability</small></div></div>
+          </div>
+          <div class="flow-join">
+            <span class="join-label">JOIN</span>
+            <div class="node green"><i></i><div><b>Container fusion · 0.75 model + 0.25 structure</b><small>select the main list, then clean and route entries</small></div></div>
+            <span class="arrow">→</span>
+            <div class="node green"><i></i><div><b>Extraction</b><small>main · entries · production.action</small></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section reveal" id="parity">
+      <div class="section-head">
+        <div><div class="section-kicker">Quality baseline</div><h2>Parity is the feature.</h2></div>
+        <p>Same input, same model, two runtimes. The production decision is identical on all 1,820 pages; numeric tails are documented, not hidden.</p>
+      </div>
+      <div class="quality-grid">
+        <div class="bar-list">
+          <div class="bar-row"><div class="bar-head"><span>status / page_status</span><span>1820 / 1820</span></div><div class="bar-track"><div class="bar-fill solid" style="--w:100%"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span>production.action</span><span>1820 / 1820</span></div><div class="bar-track"><div class="bar-fill solid" style="--w:100%"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span>entries · non-URL fields</span><span>14227 / 14227</span></div><div class="bar-track"><div class="bar-fill solid" style="--w:100%"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span>list_prob</span><span>1811 / 1820 · max 0.0129</span></div><div class="bar-track"><div class="bar-fill" style="--w:99.5%"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span>top_prob</span><span>1801 / 1820 · max 0.0923</span></div><div class="bar-track"><div class="bar-fill" style="--w:98.9%"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span>main_selector</span><span>1819 / 1820 · 1627 path</span></div><div class="bar-track"><div class="bar-fill" style="--w:99.9%"></div></div></div>
+        </div>
+        <aside class="quality-note">
+          <div class="tag">Production-safe</div><h3>0 decision diffs.</h3>
+          <p>The fields that route work — status, page status, production action, main entry count, entry count — match across all pages. Residual probability tails come from libxml2 vs x/net/html recovery on malformed HTML.</p>
+          <div class="fine">NO RULE PATCHES · NO HOST ALLOWLIST<br><a href="#quickstart">See the actual commands →</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="shell section reveal" id="quickstart">
+      <div class="section-head">
+        <div><div class="section-kicker">Quickstart</div><h2>Model included. Start now.</h2></div>
+        <p>No second download. Python wheel carries the JSON model; Go compiles it into the binary with go:embed.</p>
+      </div>
+      <div class="quick-grid">
+        <div class="code-wrap">
+          <div class="code-head">
+            <div class="tabs" role="tablist" aria-label="Language">
+              <button class="tab active" data-tab="python" role="tab" aria-selected="true">Python</button>
+              <button class="tab" data-tab="go" role="tab" aria-selected="false">Go</button>
+            </div>
+            <button class="copy" data-copy>Copy</button>
+          </div>
+          <pre class="code-panel active" data-panel="python"><code><span class="c-com"># from the repository root</span>
+<span class="c-com"># pip install -e python</span>
+<span class="c-key">from</span> listract <span class="c-key">import</span> ListExtractor
+
+extractor = ListExtractor()          <span class="c-com"># bundled model</span>
+result = extractor.extract_html(raw_html, page_url)
+
+print(result[<span class="c-str">"status"</span>])               <span class="c-com"># list / no_list</span>
+print(result[<span class="c-str">"main"</span>][<span class="c-str">"selector"</span>])  <span class="c-com"># main container</span>
+print(result[<span class="c-str">"production"</span>][<span class="c-str">"action"</span>])</code></pre>
+          <pre class="code-panel" data-panel="go"><code><span class="c-com">// go build ./cmd/extract</span>
+<span class="c-key">import</span> listract <span class="c-str">"github.com/isesword/Listract/go"</span>
+
+ext, err := listract.LoadEmbedded()   <span class="c-com">// model in binary</span>
+<span class="c-key">if</span> err != <span class="c-key">nil</span> { panic(err) }
+
+result, err := ext.ExtractHTML(rawHTML, pageURL, <span class="c-key">nil</span>)
+<span class="c-key">if</span> err != <span class="c-key">nil</span> { panic(err) }
+
+fmt.Println(result.Status)
+fmt.Println(result.Production.Action)</code></pre>
+        </div>
+        <div class="install">
+          <div><span class="prompt">$</span> <strong>git clone</strong> <span data-clone>https://github.com/isesword/Listract.git</span></div>
+          <div><span class="prompt">$</span> <strong>pip install</strong> -e python</div>
+          <div><span class="prompt">$</span> <strong>cd</strong> go &amp;&amp; <strong>go</strong> test ./...</div>
+          <div style="margin-top:12px;color:var(--faint)">Python 3.9+ · Go 1.23+</div>
+          <div style="margin-top:8px;color:var(--faint)">model included in both artifacts</div>
+        </div>
+      </div>
+      <div class="quick-note">Full docs: README.md · AGENT.md · docs/PARITY.md · docs/DISTRIBUTION.md</div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <div class="footer-left"><img src="assets/listract-mark.svg" alt=""><span>Listract · 列析 · structural list extraction</span></div>
+    <div class="footer-links">
+      <a data-repo-file="README.md" href="https://github.com/isesword/Listract/blob/main/README.md">README</a><a data-repo-file="AGENT.md" href="https://github.com/isesword/Listract/blob/main/AGENT.md">AGENT</a><a data-repo-file="docs/PARITY.md" href="https://github.com/isesword/Listract/blob/main/docs/PARITY.md">PARITY</a><a data-repo-file="docs/DISTRIBUTION.md" href="https://github.com/isesword/Listract/blob/main/docs/DISTRIBUTION.md">DISTRIBUTION</a>
+      <a data-repo-link href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var host=location.hostname||"";
+      var owner=host.endsWith(".github.io")?host.split(".")[0]:"isesword";
+      var repo="https://github.com/"+owner+"/Listract";
+      document.querySelectorAll("[data-repo-link]").forEach(function(a){a.href=repo;});
+      document.querySelectorAll("[data-repo-file]").forEach(function(a){a.href=repo+"/blob/main/"+a.getAttribute("data-repo-file");});
+      document.querySelectorAll("[data-clone]").forEach(function(el){el.textContent=repo.replace("https://github.com/","https://github.com/")+".git";});
+      var tabs=document.querySelectorAll("[data-tab]");
+      var panels=document.querySelectorAll("[data-panel]");
+      tabs.forEach(function(tab){
+        tab.addEventListener("click",function(){
+          tabs.forEach(function(t){t.classList.toggle("active",t===tab);t.setAttribute("aria-selected",t===tab?"true":"false");});
+          panels.forEach(function(p){p.classList.toggle("active",p.dataset.panel===tab.dataset.tab);});
+        });
+      });
+      var copy=document.querySelector("[data-copy]");
+      if(copy){copy.addEventListener("click",function(){
+        var active=document.querySelector(".code-panel.active code"); if(!active)return;
+        var done=function(){copy.textContent="Copied";setTimeout(function(){copy.textContent="Copy";},1400);};
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(active.innerText).then(done).catch(done);}else{done();}
+      });}
+      if("IntersectionObserver" in window){
+        var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target);}});},{threshold:.12});
+        document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+      }else{document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("visible");});}
+    })();
+  </script>
+</body>
+</html>

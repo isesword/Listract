@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "listract"
+version = "4.3.0"
+description = "Cross-language structural list extraction with a shared JSON model"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = [
+  "lxml>=6.1",
+  "requests>=2.32",
+]
+
+[project.optional-dependencies]
+browser = ["playwright>=1.65"]
+
+[project.urls]
+Homepage = "https://isesword.github.io/Listract/"
+Repository = "https://github.com/isesword/Listract"
+Documentation = "https://github.com/isesword/Listract#readme"
+Issues = "https://github.com/isesword/Listract/issues"
+
+[tool.setuptools]
+package-dir = {"" = "."}
+packages = ["list_extract_v4", "listract"]
+
+[tool.setuptools.package-data]
+listract = ["model/*.json"]
