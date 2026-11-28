@@ -77,7 +77,7 @@ Python 和 Go 各自解析 DOM、计算特征、遍历树，不互相调用。�
 上图由下方 Mermaid 源码渲染；GitHub Pages 主页会直接渲染同一份 Mermaid。
 
 <details>
-<summary>Mermaid source</summary>
+<summary>Mermaid 源码</summary>
 
 ```mermaid
 flowchart TB
