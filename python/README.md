@@ -17,12 +17,17 @@ Requires Python 3.9 or newer.
 ```python
 from listract import ListExtractor
 
-extractor = ListExtractor()
-result = extractor.extract_html(html)
+html = open("page.html", encoding="utf-8").read()
 
-print(result["status"])       # list / no_list
-print(result["action"])       # e.g. fast_list
-print(result["entries"])      # cleaned list entries
+extractor = ListExtractor()
+result = extractor.extract_html(
+    html,
+    "https://example.com/list",  # replace with the page URL the HTML came from
+)
+
+print(result["status"])                  # list / no_list
+print(result["production"]["action"])    # fast_list / review / slow_no
+print(len(result["entries"]))            # cleaned list entries
 ```
 
 `ListExtractor()` loads the bundled model from inside the wheel. Set `LIST_EXTRACT_MODEL_DIR` only when overriding it with a custom model.
