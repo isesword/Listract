@@ -10,6 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/isesword/Listract/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/isesword/Listract/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://pypi.org/project/listract/"><img alt="PyPI" src="https://img.shields.io/pypi/v/listract?color=8B5CF6"></a>
   <a href="https://github.com/isesword/Listract/releases/tag/v0.1.0"><img alt="Release 0.1.0" src="https://img.shields.io/badge/release-0.1.0-8B5CF6"></a>
   <img alt="Python 3.9+" src="https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white">
   <img alt="Go 1.23+" src="https://img.shields.io/badge/Go-1.23%2B-00ADD8?logo=go&logoColor=white">
@@ -21,6 +22,7 @@
 <p align="center">
   <a href="https://isesword.github.io/Listract/">Live site</a> ·
   <a href="https://isesword.github.io/Listract/zh/">中文主页</a> ·
+  <a href="https://pypi.org/project/listract/">PyPI</a> ·
   <a href="docs/PARITY.md">Parity report</a> ·
   <a href="docs/DISTRIBUTION.md">Distribution</a> ·
   <a href="docs/MODEL_CONTRACT.md">Model contract</a>
@@ -116,9 +118,7 @@ Python also contains fetch, click expansion, pagination/manifest, and update-dif
 ### Python
 
 ```bash
-git clone https://github.com/isesword/Listract.git
-cd Listract
-pip install -e python
+pip install listract
 ```
 
 ```python

@@ -4,6 +4,12 @@ Listract 的目标是**开箱即用**：Python wheel 和 Go 二进制都不需�
 
 ## Python
 
+公开包已发布到 PyPI：[`listract`](https://pypi.org/project/listract/)。
+
+```bash
+pip install listract
+```
+
 `python/listract/model/` 会作为 package data 打进 wheel。安装后：
 
 ```python
