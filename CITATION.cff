@@ -8,8 +8,8 @@ authors:
 repository-code: "https://github.com/isesword/Listract"
 url: "https://isesword.github.io/Listract/"
 license: MIT
-version: "0.1.0"
-date-released: 2026-11-28
+version: "0.1.1"
+date-released: 2026-11-29
 keywords:
   - list extraction
   - web scraping

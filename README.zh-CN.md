@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://github.com/isesword/Listract/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/isesword/Listract/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://pypi.org/project/listract/"><img alt="PyPI" src="https://img.shields.io/pypi/v/listract?color=8B5CF6"></a>
-  <a href="https://github.com/isesword/Listract/releases/tag/v0.1.0"><img alt="Release 0.1.0" src="https://img.shields.io/badge/release-0.1.0-8B5CF6"></a>
+  <a href="https://github.com/isesword/Listract/releases/tag/v0.1.1"><img alt="Release 0.1.1" src="https://img.shields.io/badge/release-0.1.1-8B5CF6"></a>
   <img alt="Python 3.9+" src="https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white">
   <img alt="Go 1.23+" src="https://img.shields.io/badge/Go-1.23%2B-00ADD8?logo=go&logoColor=white">
   <img alt="Model bundled" src="https://img.shields.io/badge/model-bundled-8B5CF6">
@@ -32,7 +32,7 @@
 
 **Listract = List + Extract**。中文名「列析」：列是列表，析是解析。
 
-当前公开发行版本是 **0.1.0**；底层抽取模型仍保留内部版本 **v4.3**。
+当前公开发行版本是 **0.1.1**；底层抽取模型仍保留内部版本 **v4.3**。
 
 ## 看它跑一遍
 
@@ -317,7 +317,7 @@ go vet ./...
 
 - **双语主页**：英文 `/`、中文 `/zh/`，由 GitHub Pages 自动发布。
 - **Mermaid 架构图**：README 展示由 Mermaid 渲染的 SVG，源码收在 details 折叠块；主页直接渲染同一份 Mermaid。
-- **Release**：`v0.1.0` 附带 wheel、源码包和双语说明。
+- **Release**：`v0.1.1` 附带 wheel、源码包和双语说明。
 - **CI**：Python 3.9 / 3.12、Go test/vet/build、wheel 内置模型断言。
 - **社区健康文件**：issue 表单、PR 模板、安全策略、贡献指南。
 - **引用**：`CITATION.cff` 让 GitHub 显示 “Cite this repository”。

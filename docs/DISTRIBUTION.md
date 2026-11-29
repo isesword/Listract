@@ -31,12 +31,12 @@ cd python
 python -m pip wheel . --no-deps -w dist
 ```
 
-产物示例：`dist/listract-0.1.0-py3-none-any.whl`。
+产物示例：`dist/listract-0.1.1-py3-none-any.whl`。
 
 验证 wheel 是否带模型：
 
 ```bash
-unzip -l dist/listract-0.1.0-py3-none-any.whl | grep 'listract/model'
+unzip -l dist/listract-0.1.1-py3-none-any.whl | grep 'listract/model'
 ```
 
 正常应看到 `ranker_v4.json`、`page_status_v4.json`、`policy_v4.json`、`MANIFEST.json`。
@@ -91,7 +91,7 @@ python tools/sync_model.py --check
 ## 发布包应该包含
 
 ```text
-Listract-v0.1.0/
+Listract-v0.1.1/
 ├── README.md
 ├── README.zh-CN.md
 ├── AGENT.md

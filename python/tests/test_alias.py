@@ -10,7 +10,7 @@ class PublicFacadeTest(unittest.TestCase):
     def test_listract_exports_version(self):
         import listract
 
-        self.assertEqual(listract.__version__, "0.1.0")
+        self.assertEqual(listract.__version__, "0.1.1")
 
 
 if __name__ == "__main__":

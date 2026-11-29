@@ -6,7 +6,7 @@
 
 - 对外名称：**Listract（列析）**
 - 定位：跨语言、可复现的网页列表结构抽取引擎
-- 公开发行版本：v0.1.0（底层抽取模型仍为 v4.3）
+- 公开发行版本：v0.1.1（底层抽取模型仍为 v4.3）
 - 核心承诺：Python 与 Go 两套独立实现，共用同一份 JSON 模型，结果可逐页对拍
 
 ## 2. 不可违反的约束
@@ -276,4 +276,4 @@ go run ./cmd/batch /path/to/candidates_all.jsonl
 - CI 走 `.github/workflows/ci.yml`：Python 3.9 / 3.12、Go test/vet/build、wheel 内模型断言。CI 不通过不要发版。
 - 主页中的 GitHub 链接由 `*.github.io` 推断 owner，本地预览回退 `isesword`；仓库名固定 `Listract`。改仓库名时同步改 `data-repo-link`、`data-repo-file` 和 README 链接。
 - 不在 README 或主页写虚假的 star / fork / 用户数；所有指标必须来自可复跑的对拍或构建。
-- 发布顺序：本地测试 → 构建 wheel/源码包 → 创建 `v0.1.0` tag → push `main`/tag → 等 CI → 确认双语 Pages → 创建 Release 并上传资产 → 设置仓库 homepage / social preview → 用浏览器复核中英文主页与移动端。
+- 发布顺序：本地测试 → 构建 wheel/源码包 → 创建 `v0.1.1` tag → push `main`/tag → 等 CI → 确认双语 Pages → 创建 Release 并上传资产 → 设置仓库 homepage / social preview → 用浏览器复核中英文主页与移动端。

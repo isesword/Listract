@@ -12,6 +12,14 @@ pip install listract
 
 Requires Python 3.9 or newer.
 
+For browser-rendered pages:
+
+```bash
+pip install "listract[browser]"
+```
+
+The optional browser extra requires `playwright>=1.60`. On Python 3.9 pip resolves Playwright 1.60; Python 3.10+ resolves current Playwright releases.
+
 ## Quickstart
 
 ```python

@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://github.com/isesword/Listract/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/isesword/Listract/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://pypi.org/project/listract/"><img alt="PyPI" src="https://img.shields.io/pypi/v/listract?color=8B5CF6"></a>
-  <a href="https://github.com/isesword/Listract/releases/tag/v0.1.0"><img alt="Release 0.1.0" src="https://img.shields.io/badge/release-0.1.0-8B5CF6"></a>
+  <a href="https://github.com/isesword/Listract/releases/tag/v0.1.1"><img alt="Release 0.1.1" src="https://img.shields.io/badge/release-0.1.1-8B5CF6"></a>
   <img alt="Python 3.9+" src="https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white">
   <img alt="Go 1.23+" src="https://img.shields.io/badge/Go-1.23%2B-00ADD8?logo=go&logoColor=white">
   <img alt="Model bundled" src="https://img.shields.io/badge/model-bundled-8B5CF6">
@@ -32,7 +32,7 @@
 
 Listract is not another site-specific scraper. It answers a structural question: **given an HTML document, is the main content a list, which container is the list, what are the cleaned entries, and how should production route the result?**
 
-The public release is **0.1.0**. The extraction model keeps its internal version **v4.3**.
+The public release is **0.1.1**. The extraction model keeps its internal version **v4.3**.
 
 ## See it parse
 

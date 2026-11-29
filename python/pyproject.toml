@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "listract"
-version = "0.1.0"
+version = "0.1.1"
 description = "Cross-language structural list extraction with a shared JSON model"
 readme = "README.md"
 authors = [{ name = "isesword" }]
@@ -30,7 +30,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-browser = ["playwright>=1.65"]
+browser = ["playwright>=1.60"]
 
 [project.urls]
 Homepage = "https://isesword.github.io/Listract/"
