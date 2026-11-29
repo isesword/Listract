@@ -228,13 +228,17 @@ fmt.Println(result.Status)
 fmt.Println(result.Production.Action)</code></pre>
         </div>
         <div class="install">
+          <div><span class="prompt">$</span> <strong>pip install</strong> listract</div>
           <div><span class="prompt">$</span> <strong>git clone</strong> <span data-clone>https://github.com/isesword/Listract.git</span></div>
-          <div><span class="prompt">$</span> <strong>pip install</strong> -e python</div>
-          <div><span class="prompt">$</span> <strong>cd</strong> go &amp;&amp; <strong>go</strong> test ./...</div>
+          <div><span class="prompt">$</span> <strong>cd</strong> Listract/go &amp;&amp; <strong>go</strong> test ./...</div>
           <div style="margin-top:12px;color:var(--faint)">Python 3.9+ · Go 1.23+</div>
           <div style="margin-top:8px;color:var(--faint)">模型已内置在两种产物中</div>
         </div>
       </div>
+      <figure class="demo-shot">
+        <img src="../assets/listract-demo.gif" alt="终端演示：curl 下载一份 HTML，ListExtractor 打印 status、selector 和 19 个条目" loading="lazy">
+        <figcaption><span>真实运行</span> 1 份 HTML &rarr; 1 个 &lt;ol&gt; &rarr; 19 个 &lt;li&gt; 条目 &middot; python.org/jobs</figcaption>
+      </figure>
       <div class="quick-note">完整文档：README.zh-CN.md · README.md · AGENT.md · docs/PARITY.md</div>
     </section>
   </main>

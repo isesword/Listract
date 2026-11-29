@@ -34,6 +34,14 @@
 
 当前公开发行版本是 **0.1.0**；底层抽取模型仍保留内部版本 **v4.3**。
 
+## 看它跑一遍
+
+真实抓取一个页面：`curl` 下载 **1 份 HTML**，Listract 找到 **1 个主 `<ol>`**，返回 **19 个 `<li>` 条目**。
+
+<p align="center">
+  <img src="docs/assets/listract-demo.gif" alt="终端演示：curl 下载一份 HTML，ListExtractor 打印 status、selector 和条目" width="900">
+</p>
+
 它解决的不是“某一家网站怎么抓”，而是更底层的一件事：**给定任意一份 HTML，判断页面主内容是不是列表，找出主列表容器，清洗条目，并给出可执行的生产分流建议**。
 
 ## 为什么需要它

@@ -165,6 +165,10 @@ pre{margin:0;font-family:var(--mono);font-size:12px;line-height:1.75;color:#c7d2
 .install .prompt{color:var(--violet)}
 .install [data-clone]{overflow-wrap:anywhere;word-break:break-all}
 .quick-note{font-family:var(--mono);font-size:9px;color:var(--faint);margin-top:12px;line-height:1.8}
+.demo-shot{max-width:960px;margin:18px auto 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0a0c12;box-shadow:0 20px 70px rgba(0,0,0,.35)}
+.demo-shot img{display:block;width:100%;height:auto}
+.demo-shot figcaption{display:flex;align-items:center;gap:9px;padding:11px 15px;border-top:1px solid var(--line-soft);font-family:var(--mono);font-size:9px;color:var(--muted);line-height:1.6}
+.demo-shot figcaption span{color:var(--green);letter-spacing:.12em;text-transform:uppercase}
 .footer{margin-top:96px;border-top:1px solid var(--line);padding:26px 0 40px;display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:11px;color:var(--faint)}
 .footer-left{display:flex;align-items:center;gap:12px}
 .footer-left img{width:24px;height:24px}

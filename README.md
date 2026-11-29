@@ -34,6 +34,14 @@ Listract is not another site-specific scraper. It answers a structural question:
 
 The public release is **0.1.0**. The extraction model keeps its internal version **v4.3**.
 
+## See it parse
+
+One real page: `curl` downloads **1 HTML document**, Listract finds **1 main `<ol>`**, and returns **19 `<li>` entries**.
+
+<p align="center">
+  <img src="docs/assets/listract-demo.gif" alt="Terminal demo: curl downloads one HTML page, ListExtractor prints status, selector, and entries" width="900">
+</p>
+
 ## Why Listract
 
 Template-based extraction breaks when a site redesigns. Selector libraries grow into maintenance debt. Listract treats "is this a list?" as a structural model problem:
