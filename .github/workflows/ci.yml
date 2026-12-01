@@ -71,7 +71,7 @@ jobs:
               assert any(n.endswith("listract/model/" + required) for n in names), required
           print(wheel, "contains the bundled model")
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: listract-wheel
           path: dist/listract-*.whl
